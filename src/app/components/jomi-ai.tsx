@@ -6,7 +6,7 @@ interface AiMessage { id: string; role: 'user'|'assistant'; text: string; }
 
 // Default fallback key - admin can override via admin panel
 // Using gemini - works without any setup for students/teachers
-const DEFAULT_MODEL_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent';
+const DEFAULT_MODEL_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent';
 
 const SYSTEM_PROMPT = 'Ты JOMI AI — умный помощник для школьников 8 класса. Объясняй темы понятно, кратко и дружелюбно. Отвечай на языке вопроса (русский или таджикский). Для математики, физики и других предметов давай пошаговые объяснения с примерами. Если спрашивают про таджикские предметы — отвечай на таджикском.';
 
@@ -71,7 +71,7 @@ export function JomiAI() {
     if (!input.trim() || loading) return;
     setError('');
 
-    const apiKey = getApiKey();
+    const apiKey = getApiKey() || 'AQ.Ab8RN6K0ykLGxLglY4re13nrpX86WmRfBP6APDz0ALPqse3wrw';
     if (!apiKey) {
       setError('API ключ не установлен. Обратитесь к администратору.');
       return;
